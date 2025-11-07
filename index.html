@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería - Sistema de Cotizaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Sistema de Cotizaciones - Ferretería</h1>
+            <div id="cliente-info" class="cliente-info"></div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="cliente">Cliente</button>
+            <button class="tab" data-tab="productos">Productos</button>
+            <button class="tab" data-tab="carrito">Carrito</button>
+            <button class="tab" data-tab="cotizaciones">Cotizaciones</button>
+            <button class="tab" data-tab="listados">Listados</button>
+        </nav>
+
+        <!-- Tab: Cliente -->
+        <div id="tab-cliente" class="tab-content active">
+            <div class="card">
+                <h2>Crear Cliente</h2>
+                <form id="form-crear-cliente">
+                    <input type="text" id="nombre" placeholder="Nombre completo" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <button type="submit">Crear Cliente</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Usar Cliente Existente</h2>
+                <input type="text" id="cliente-id-manual" placeholder="ID del cliente">
+                <button onclick="setClienteId()">Usar este Cliente</button>
+            </div>
+        </div>
+
+        <!-- Tab: Productos -->
+        <div id="tab-productos" class="tab-content">
+            <div class="card">
+                <h2>Buscar Productos</h2>
+                <div class="filters">
+                    <input type="text" id="buscar" placeholder="Buscar por nombre o descripción">
+                    <select id="categoria">
+                        <option value="">Todas las categorías</option>
+                        <option value="herramientas-mano">Herramientas de Mano</option>
+                        <option value="herramientas-electricas">Herramientas Eléctricas</option>
+                        <option value="herramientas-medicion">Herramientas de Medición</option>
+                        <option value="seguridad">Seguridad</option>
+                        <option value="almacenamiento">Almacenamiento</option>
+                        <option value="pintura">Pintura</option>
+                        <option value="iluminacion">Iluminación</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="acceso">Acceso</option>
+                    </select>
+                    <input type="text" id="marca" placeholder="Marca">
+                    <input type="number" id="precioMin" placeholder="Precio mínimo">
+                    <input type="number" id="precioMax" placeholder="Precio máximo">
+                    <button onclick="buscarProductos()">Buscar</button>
+                </div>
+            </div>
+            <div id="productos-lista" class="productos-grid"></div>
+        </div>
+
+        <!-- Tab: Carrito -->
+        <div id="tab-carrito" class="tab-content">
+            <div class="card">
+                <h2>Mi Carrito</h2>
+                <button onclick="verCarrito()" class="btn-secondary">Actualizar Carrito</button>
+            </div>
+            <div id="carrito-contenido"></div>
+        </div>
+
+        <!-- Tab: Cotizaciones -->
+        <div id="tab-cotizaciones" class="tab-content">
+            <div class="card">
+                <h2>Generar Cotización</h2>
+                <p>Genera un PDF con la cotización de tu carrito actual</p>
+                <button onclick="generarCotizacion()">Generar PDF de Cotización</button>
+            </div>
+            <div id="cotizacion-resultado"></div>
+        </div>
+
+        <!-- Tab: Listados -->
+        <div id="tab-listados" class="tab-content">
+            <div class="card">
+                <h2>Listado de Clientes</h2>
+                <button onclick="listarClientes()">Ver Todos los Clientes</button>
+                <div id="lista-clientes"></div>
+            </div>
+            <div class="card">
+                <h2>Mis Cotizaciones</h2>
+                <button onclick="listarCotizaciones()">Ver Mis Cotizaciones</button>
+                <div id="lista-cotizaciones"></div>
+            </div>
+        </div>
+
+        <div id="mensaje" class="mensaje"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
