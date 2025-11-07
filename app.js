@@ -17,7 +17,12 @@ document.querySelectorAll('.tab').forEach(tab => {
 async function listarClientes() {
     mostrarMensaje('Cargando clientes...');
     try {
-        const response = await fetch(`${API_URL}/clientes`);
+        const response = await fetch(`${API_URL}/clientes`, {
+            cache: 'no-store',
+            headers: {
+                'Cache-Control': 'no-cache'
+            }
+        });
         
         if (!response.ok) {
             throw new Error(`Error ${response.status}: ${response.statusText}`);
@@ -65,7 +70,12 @@ async function listarCotizaciones() {
     
     mostrarMensaje('Cargando cotizaciones...');
     try {
-        const response = await fetch(`${API_URL}/cotizacion/listado?clienteId=${clienteId}`);
+        const response = await fetch(`${API_URL}/cotizacion/listado?clienteId=${clienteId}`, {
+            cache: 'no-store',
+            headers: {
+                'Cache-Control': 'no-cache'
+            }
+        });
         
         if (!response.ok) {
             throw new Error(`Error ${response.status}: ${response.statusText}`);
